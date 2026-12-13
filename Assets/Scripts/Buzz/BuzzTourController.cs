@@ -59,7 +59,7 @@ namespace EmpathyBytes.Buzz
             menuRoot = new GameObject("Menu").transform; menuRoot.SetParent(panel, false);
             kbRoot = new GameObject("Keyboard").transform; kbRoot.SetParent(panel, false);
             Color gold = new Color(0.93f, 0.78f, 0.25f), ink = new Color(0.07f, 0.07f, 0.09f);
-            float step = 0.1f, y = step * 3f;
+            float step = 0.1f, y = step * 4f;
             foreach (var q in Questions)
             {
                 string question = q;
@@ -69,6 +69,9 @@ namespace EmpathyBytes.Buzz
             }
             var type = BuzzPokeButton.Create(menuRoot, "Type your own question", new Vector2(0.52f, 0.085f), new Vector3(0f, y, 0f), new Color(0.6f, 0.85f, 0.95f), ink);
             type.OnPressed.AddListener(() => ShowKeyboard(true));
+            y -= step;
+            speakBtn = BuzzPokeButton.Create(menuRoot, "Speak your question", new Vector2(0.52f, 0.085f), new Vector3(0f, y, 0f), new Color(0.65f, 0.95f, 0.7f), ink);
+            speakBtn.OnPressed.AddListener(OnSpeak);
             y -= step;
             var repeat = BuzzPokeButton.Create(menuRoot, "Repeat", new Vector2(0.52f, 0.085f), new Vector3(0f, y, 0f), new Color(0.85f, 0.85f, 0.85f), ink);
             repeat.OnPressed.AddListener(() => { if (guide != null) guide.RepeatLast(); });
@@ -84,6 +87,22 @@ namespace EmpathyBytes.Buzz
         }
 
         // ---- On-screen keyboard (works with hands and controller lasers) ----
+        private BuzzPokeButton speakBtn;
+        private BuzzVoice voice;
+
+        private void OnSpeak()
+        {
+            if (voice == null)
+            {
+                voice = gameObject.AddComponent<BuzzVoice>();
+                voice.OnStatus = msg => { if (guide != null) guide.ShowText(msg); if (speakBtn != null) speakBtn.SetLabel(voice.Recording ? "Stop" : "Speak your question"); };
+                voice.OnStopped = () => { if (speakBtn != null) speakBtn.SetLabel("Speak your question"); };
+                voice.OnText = text => { if (guide != null) guide.Ask(text); };
+            }
+            voice.Toggle();
+            if (speakBtn != null) speakBtn.SetLabel(voice.Recording ? "Stop" : "Speak your question");
+        }
+
         private BuzzPokeButton typedBox;
         private readonly System.Text.StringBuilder typed = new System.Text.StringBuilder();
 

@@ -14,5 +14,7 @@
 	<meta-data android:name="com.oculus.ossplash.background" android:value="passthrough-contextual"/>
     <meta-data android:name="com.oculus.supportedDevices" android:value="quest|quest2|questpro" />
   </application>
+  <uses-permission android:name="android.permission.RECORD_AUDIO" />
+  <uses-feature android:name="android.hardware.microphone" android:required="false" />
   <uses-feature android:name="android.hardware.vr.headtracking" android:version="1" android:required="true" />
 </manifest>

@@ -70,3 +70,9 @@ crashlytics-build.properties
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# Buzz relay URL + token (never commit)
+/Assets/Resources/Buzz/BuzzRelay.txt
+/Assets/Resources/Buzz/BuzzRelay.txt.meta
+/Tools/buzz-relay/.wrangler/
+/Tools/buzz-relay/node_modules/

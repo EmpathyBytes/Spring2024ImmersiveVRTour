@@ -203,7 +203,7 @@ namespace EmpathyBytes.Buzz
             OnAsk.Invoke();
             Say("Let me look that up...");
             string key = string.IsNullOrEmpty(apiKey) ? Environment.GetEnvironmentVariable("ANTHROPIC_API_KEY") : apiKey;
-            if (string.IsNullOrEmpty(key)) { Debug.Log("Buzz: no ANTHROPIC_API_KEY found, using offline answers."); Reply(OfflineAnswer(question)); }
+            if (string.IsNullOrEmpty(key) && !BuzzRelay.Configured) { Debug.Log("Buzz: no ANTHROPIC_API_KEY or relay found, using offline answers."); Reply(OfflineAnswer(question)); }
             else StartCoroutine(AskClaude(question, key));
         }
 
@@ -219,12 +219,13 @@ namespace EmpathyBytes.Buzz
                 tools = new[] { new Tool { type = "web_search_20250305", name = "web_search", max_uses = 3 } }
             };
             byte[] body = Encoding.UTF8.GetBytes(JsonUtility.ToJson(req));
-            using (var www = new UnityWebRequest("https://api.anthropic.com/v1/messages", "POST"))
+            using (var www = new UnityWebRequest(BuzzRelay.Configured ? BuzzRelay.Url + "/ask" : "https://api.anthropic.com/v1/messages", "POST"))
             {
                 www.uploadHandler = new UploadHandlerRaw(body);
                 www.downloadHandler = new DownloadHandlerBuffer();
                 www.SetRequestHeader("Content-Type", "application/json");
-                www.SetRequestHeader("x-api-key", key);
+                if (BuzzRelay.Configured) www.SetRequestHeader("x-buzz-token", BuzzRelay.Token);
+                else www.SetRequestHeader("x-api-key", key);
                 www.SetRequestHeader("anthropic-version", "2023-06-01");
                 yield return www.SendWebRequest();
 
