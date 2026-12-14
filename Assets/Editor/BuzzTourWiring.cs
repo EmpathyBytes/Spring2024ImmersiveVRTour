@@ -75,7 +75,7 @@ namespace EmpathyBytes.Buzz.EditorTools
             var card = FindByPath(menu, "gatechcampus-v6/Music Room Info Card");
             var newCube = Object.Instantiate(cube, cube.transform.parent); newCube.name = "Einstein Statue Poke Cube";
             var newCard = Object.Instantiate(card, card.transform.parent); newCard.name = "Einstein Statue Info Card";
-            Vector3 cubePos = new Vector3(0.14f, 0.94f, 0.30f);                       // open spot on the map, clear of the other cubes
+            Vector3 cubePos = new Vector3(-0.05f, 0.94f, 0.33f);                      // by Crosland Tower / the library, where Tech Green is; clear of the other cubes (hover distance 0.1)
             newCube.transform.position = cubePos;
             newCard.transform.position = cubePos + (card.transform.position - cube.transform.position);
             foreach (var tx in newCard.GetComponentsInChildren<TMP_Text>(true))
