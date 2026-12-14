@@ -2,6 +2,8 @@
 
 Buzz is an animated Georgia Tech yellow-jacket guide inside the VR campus tour. Visitors summon him in any room, ask questions from a menu, by typing, or by speaking, and he answers in a speech bubble.
 
+**Demo video:** https://www.youtube.com/watch?v=R4r2SMI9Fjg (unlisted) shows Buzz answering, speaking, avoiding the laser pointers, and using voice input on a Quest 3.
+
 ## Accounts you will need to create
 Buzz's live answers and voice depend on two outside services. Nothing in this repo contains anyone's keys, so the next team must make its own accounts:
 
@@ -45,6 +47,15 @@ For testing in the Unity Editor only, you can instead set an `ANTHROPIC_API_KEY`
 | `BuzzMotion.cs`, `BuzzCharacterAnimator.cs`, `BuzzMascotLoader.cs`, `BuzzBee.cs`, `BuzzSummon.cs` | Buzz's model (built at runtime from `Resources/Buzz/Buzz_Mascot_obj.txt`), walking and animation |
 | `Resources/Buzz/BuzzKnowledge.txt` | Facts given to Claude; add new info here |
 | `Tools/buzz-relay/` | The Cloudflare Worker |
+
+## Statues (Einstein)
+The Einstein statue scene is reachable from the Main Menu map (the "Einstein Statue" cube near the middle of the campus map; `OnboardingEinstein` is in the build list) and has an exit button back to the menu. To make or change a statue:
+1. Generate a 3D model from photos with an image-to-3D tool (the free TRELLIS Hugging Face Space worked; export a `.glb`). Free GPU quota runs out, so retry later if it says you reached the limit.
+2. `Tools/statues/glb_to_obj.py in.glb out_folder Name` converts it to an OBJ plus texture Unity can import.
+3. `Tools/statues/bronze_statue.py` (needs `pip install bpy`) cleans the AI mesh, re-unwraps it and bakes a bronze colour map and normal map (about 7 minutes). Name the results `Name_basecolor.png` and `Name_normal.png`.
+4. In Unity, `Buzz > Statues > Einstein: replace placeholder` swaps the scene's placeholder for the model (scale, pedestal height, collider, material). Copy that menu entry for another statue.
+5. `Buzz > Tour > Wire Einstein scene into the tour` shows how the map button, VR rig, exit button and build-list entry were added; reuse it for a new scene.
+The model's face has little detail because the generator invented it from photos. A scan or a hand-sculpted head would be the next quality step.
 
 ## Building for Quest
 Unity 2022.3, Android build target, **OpenXR** as the XR loader (see `Assets/XR/XRGeneralSettingsPerBuildTarget.asset`; the old Oculus loader package is not installed and caused a flat, non-VR launch). Build and Run to a Quest 3 over USB with developer mode on. The first time Speak is used, the headset asks to allow the microphone, then press Speak again.
