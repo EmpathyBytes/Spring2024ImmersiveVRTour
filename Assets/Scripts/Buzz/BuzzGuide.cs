@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Text;
 using UnityEngine;
@@ -71,6 +71,9 @@ namespace EmpathyBytes.Buzz
         [Serializable] private class Msg { public string role; public string content; }
         [Serializable] private class Tool { public string type; public string name; public int max_uses; }
         [Serializable] private class Req { public string model; public int max_tokens; public string system; public Msg[] messages; public Tool[] tools; }
+        [Serializable] private class FastReq { public string model; public int max_tokens; public string system; public Msg[] messages; }
+        // Live answers use the small fast model with no web search: the tour's knowledge file covers campus, and replies arrive in a couple of seconds.
+        private const string FastModel = "claude-haiku-5-5";
         [Serializable] private class Block { public string type; public string text; }
         [Serializable] private class Resp { public Block[] content; }
 
@@ -195,6 +198,47 @@ namespace EmpathyBytes.Buzz
                     layoutDirty = false;
                 }
             }
+
+            BlockLasers();
+        }
+
+        /// <summary>Controller lasers stop at the speech bubble and at Buzz himself instead of passing through, so a reader can follow the words with the laser.</summary>
+        private void BlockLasers()
+        {
+            bool bubbleOn = bubbleRoot != null && bubbleRoot.gameObject.activeInHierarchy && panelT != null;
+            foreach (var pt in BuzzTouchers.Pointers())
+            {
+                float best = float.MaxValue;
+                if (bubbleOn)
+                {
+                    // The bubble panel is a flat quad: intersect the ray with its plane and check it lands inside the rectangle.
+                    var plane = new Plane(panelT.forward, panelT.position);
+                    if (plane.Raycast(pt.ray, out float d) && d > 0f && d < 6f)
+                    {
+                        Vector3 lp = panelT.InverseTransformPoint(pt.ray.GetPoint(d));
+                        if (Mathf.Abs(lp.x) <= 0.5f + 0.02f && Mathf.Abs(lp.y) <= 0.5f + 0.02f) best = d;
+                    }
+                    // the little tail under the bubble
+                    if (tailT != null)
+                    {
+                        var tp = new Plane(tailT.forward, tailT.position);
+                        if (tp.Raycast(pt.ray, out float td) && td > 0f && td < best)
+                        {
+                            Vector3 tl = tailT.InverseTransformPoint(pt.ray.GetPoint(td));
+                            if (Mathf.Abs(tl.x) <= 0.5f && Mathf.Abs(tl.y) <= 0.5f) best = td;
+                        }
+                    }
+                }
+                if (bodyRenderers != null)
+                {
+                    foreach (var r in bodyRenderers)
+                    {
+                        if (r == null || !r.enabled || !r.gameObject.activeInHierarchy) continue;
+                        if (r.bounds.IntersectRay(pt.ray, out float bd) && bd > 0f && bd < best) best = bd;
+                    }
+                }
+                if (best < float.MaxValue) BuzzTouchers.ReportHit(pt.node, best);
+            }
         }
 
         public void Ask(string question)
@@ -210,13 +254,12 @@ namespace EmpathyBytes.Buzz
         private IEnumerator AskClaude(string question, string key)
         {
             string knowledge = knowledgeBase != null ? knowledgeBase.text : "";
-            var req = new Req
+            var req = new FastReq
             {
-                model = model,
-                max_tokens = Mathf.Max(maxTokens, 2000), // room for the model's thinking plus a short answer
+                model = FastModel,
+                max_tokens = Mathf.Max(maxTokens, 500),
                 system = SystemPrompt + knowledge + (string.IsNullOrEmpty(sceneContext) ? "" : "\n\nCURRENT LOCATION: " + sceneContext),
-                messages = new[] { new Msg { role = "user", content = question } },
-                tools = new[] { new Tool { type = "web_search_20250305", name = "web_search", max_uses = 3 } }
+                messages = new[] { new Msg { role = "user", content = question } }
             };
             byte[] body = Encoding.UTF8.GetBytes(JsonUtility.ToJson(req));
             using (var www = new UnityWebRequest(BuzzRelay.Configured ? BuzzRelay.Url + "/ask" : "https://api.anthropic.com/v1/messages", "POST"))
@@ -305,7 +348,11 @@ namespace EmpathyBytes.Buzz
         /// <summary>Shows text in the bubble without asking Claude and without the answering animation (greetings).</summary>
         public void ShowText(string text) { LastReply = text; Say(text); }
 
-        public void HideBubble() { if (bubbleRoot != null) bubbleRoot.gameObject.SetActive(false); layoutDirty = false; }
+        /// <summary>Shows a status line (mic prompts, errors) in the bubble without speaking it or saving it for Repeat.</summary>
+        public void ShowStatus(string text) { silentOnce = true; Say(text); }
+        private bool silentOnce;
+
+        public void HideBubble() { if (bubbleRoot != null) bubbleRoot.gameObject.SetActive(false); layoutDirty = false; BuzzSpeech.Stop(gameObject); }
 
         /// <summary>Shows the last answer again (Repeat button).</summary>
         public void RepeatLast() { if (!string.IsNullOrEmpty(LastReply)) Say(LastReply); }
@@ -315,7 +362,18 @@ namespace EmpathyBytes.Buzz
             if (bubble == null) return;
             // One tidy paragraph: collapse blank lines and runs of spaces, then wrap.
             text = System.Text.RegularExpressions.Regex.Replace(text ?? "", @"\s+", " ").Trim();
-            if (text.Length == 0) { bubbleRoot.gameObject.SetActive(false); return; }
+            if (text.Length == 0) { bubbleRoot.gameObject.SetActive(false); BuzzSpeech.Stop(gameObject); return; }
+            // Real replies are spoken, and the bubble appears exactly when the voice starts. Status lines ("Let me look that up...", "Listening...") show at once and stay silent.
+            bool silent = silentOnce || text.EndsWith("...") || text.EndsWith("\u2026");
+            silentOnce = false;
+            if (silent) { BuzzSpeech.Stop(gameObject); ShowBubbleText(text); return; }
+            string spoken = text;
+            if (!BuzzSpeech.Say(gameObject, spoken, () => ShowBubbleText(spoken))) ShowBubbleText(text);
+        }
+
+        private void ShowBubbleText(string text)
+        {
+            if (bubble == null) return;
             var sb = new StringBuilder(); int col = 0;
             foreach (var word in text.Split(' '))
             {

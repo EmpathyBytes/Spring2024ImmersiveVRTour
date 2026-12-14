@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Reflection;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -95,7 +95,7 @@ namespace EmpathyBytes.Buzz
             if (voice == null)
             {
                 voice = gameObject.AddComponent<BuzzVoice>();
-                voice.OnStatus = msg => { if (guide != null) guide.ShowText(msg); if (speakBtn != null) speakBtn.SetLabel(voice.Recording ? "Stop" : "Speak your question"); };
+                voice.OnStatus = msg => { if (guide != null) guide.ShowStatus(msg); if (speakBtn != null) speakBtn.SetLabel(voice.Recording ? "Stop" : "Speak your question"); };
                 voice.OnStopped = () => { if (speakBtn != null) speakBtn.SetLabel("Speak your question"); };
                 voice.OnText = text => { if (guide != null) guide.Ask(text); };
             }

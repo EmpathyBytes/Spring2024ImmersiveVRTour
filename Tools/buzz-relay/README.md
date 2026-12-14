@@ -20,3 +20,5 @@ https://buzz-relay.<you>.workers.dev
 <the same BUZZ_TOKEN>
 ```
 Then rebuild the app.
+
+Endpoints: `/ask` (Claude), `/transcribe` (speech to text), `/speak` (text to speech, returns MP3). All need the `x-buzz-token` header.

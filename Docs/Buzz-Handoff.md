@@ -5,8 +5,8 @@ Buzz is an animated Georgia Tech yellow-jacket guide inside the VR campus tour. 
 ## Accounts you will need to create
 Buzz's live answers and voice depend on two outside services. Nothing in this repo contains anyone's keys, so the next team must make its own accounts:
 
-1. **Anthropic (Claude API)** at console.anthropic.com. Create an account, add billing, and create an API key. Buzz uses the Claude Messages API with the web search tool.
-2. **Cloudflare** at cloudflare.com. A free account is enough. It hosts the relay (a Worker) and runs the speech-to-text model (Workers AI, Whisper).
+1. **Anthropic (Claude API)** at console.anthropic.com. Create an account, add billing, and create an API key. Buzz uses the Claude Messages API with a small, fast model (`claude-haiku-5-5`, set as `FastModel` in `BuzzGuide.cs`) and no web search, so answers come back in a couple of seconds. It answers from `Assets/Resources/Buzz` knowledge text, so add facts there to teach him more.
+2. **Cloudflare** at cloudflare.com. A free account is enough. It hosts the relay (a Worker) and runs two Workers AI models: speech-to-text (Whisper) and Buzz's spoken voice (Deepgram Aura-2, speaker `apollo`, set in `Tools/buzz-relay/src/index.js`). Cloudflare retires models from time to time (MeloTTS already was), so if the voice goes silent check the model catalog first.
 
 Without these, Buzz still works but only gives preset offline answers, and the **Speak** button says voice needs the relay.
 
@@ -39,6 +39,7 @@ For testing in the Unity Editor only, you can instead set an `ANTHROPIC_API_KEY`
 | `BuzzGuide.cs` | Calls Claude (directly or through the relay), offline answers, speech bubble |
 | `BuzzRelay.cs` | Reads the relay URL and token from `BuzzRelay.txt` |
 | `BuzzVoice.cs` | Records the mic, sends it to the relay for transcription |
+| `BuzzSpeech.cs` | Speaks every reply: asks the relay's `/speak`, plays the audio sentence by sentence, and shows the bubble as the voice starts. `Pace` (1.1) sets the speaking speed |
 | `BuzzTouchers.cs` | Controller lasers and hand/finger touch points; switches off tour buttons while Buzz is open |
 | `BuzzPokeButton.cs` | The world-space buttons (poke, laser, mouse in the Editor) |
 | `BuzzMotion.cs`, `BuzzCharacterAnimator.cs`, `BuzzMascotLoader.cs`, `BuzzBee.cs`, `BuzzSummon.cs` | Buzz's model (built at runtime from `Resources/Buzz/Buzz_Mascot_obj.txt`), walking and animation |
