@@ -38,8 +38,17 @@ namespace EmpathyBytes.Buzz.EditorTools
             }
             if (mat.HasProperty("_BaseMap")) mat.SetTexture("_BaseMap", tex);
             if (mat.HasProperty("_MainTex")) mat.SetTexture("_MainTex", tex);
-            if (mat.HasProperty("_Smoothness")) mat.SetFloat("_Smoothness", 0.35f);
-            if (mat.HasProperty("_Metallic")) mat.SetFloat("_Metallic", 0f);
+            // Optional tangent-space normal map next to the colour texture (Name_basecolor.png -> Name_normal.png): bronze surface detail.
+            string nrmPath = texPath.Replace("_basecolor", "_normal");
+            var imp = AssetImporter.GetAtPath(nrmPath) as TextureImporter;
+            if (imp != null)
+            {
+                if (imp.textureType != TextureImporterType.NormalMap) { imp.textureType = TextureImporterType.NormalMap; imp.SaveAndReimport(); }
+                var nrm = AssetDatabase.LoadAssetAtPath<Texture2D>(nrmPath);
+                if (nrm != null && mat.HasProperty("_BumpMap")) { mat.SetTexture("_BumpMap", nrm); mat.SetFloat("_BumpScale", 1f); mat.EnableKeyword("_NORMALMAP"); }
+            }
+            if (mat.HasProperty("_Smoothness")) mat.SetFloat("_Smoothness", 0.45f);
+            if (mat.HasProperty("_Metallic")) mat.SetFloat("_Metallic", 0.45f);
             EditorUtility.SetDirty(mat);
 
             Vector3 pos = new Vector3(0f, 0f, 0f);
@@ -51,6 +60,7 @@ namespace EmpathyBytes.Buzz.EditorTools
 
             var statue = (GameObject)PrefabUtility.InstantiatePrefab(model, scene);
             statue.name = "Statue";
+            statue.transform.rotation = Quaternion.Euler(0f, 180f, 0f);   // models export facing -Z; the visitor stands at -Z looking +Z
             foreach (var r in statue.GetComponentsInChildren<MeshRenderer>()) r.sharedMaterial = mat;
 
             // Scale to the target width, then stand it on the pedestal top.
