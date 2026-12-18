@@ -284,6 +284,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Light Text
       objectReference: {fileID: 0}
+    - target: {fileID: 3776781596259566992, guid: 7867f8a4a8984314e93d187e9fede42e, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8354959891393458330, guid: 7867f8a4a8984314e93d187e9fede42e, type: 3}
       propertyPath: m_text
       value: LIGHT
@@ -391,10 +395,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 3776781596259566992, guid: 7867f8a4a8984314e93d187e9fede42e, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7867f8a4a8984314e93d187e9fede42e, type: 3}
 --- !u!224 &61566942 stripped
 RectTransform:
@@ -990,6 +991,99 @@ Transform:
   - {fileID: 1616712595}
   m_Father: {fileID: 898701080}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &343595759
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1582704311}
+    m_Modifications:
+    - target: {fileID: 3460851224482510416, guid: e08735ebd6e027b43ac7f6d2fe29af8c, type: 3}
+      propertyPath: m_Name
+      value: Dimmer Switch
+      objectReference: {fileID: 0}
+    - target: {fileID: 7458662401208121727, guid: e08735ebd6e027b43ac7f6d2fe29af8c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -9.572
+      objectReference: {fileID: 0}
+    - target: {fileID: 7458662401208121727, guid: e08735ebd6e027b43ac7f6d2fe29af8c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -3.776
+      objectReference: {fileID: 0}
+    - target: {fileID: 7458662401208121727, guid: e08735ebd6e027b43ac7f6d2fe29af8c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 3.275
+      objectReference: {fileID: 0}
+    - target: {fileID: 7458662401208121727, guid: e08735ebd6e027b43ac7f6d2fe29af8c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 7458662401208121727, guid: e08735ebd6e027b43ac7f6d2fe29af8c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7458662401208121727, guid: e08735ebd6e027b43ac7f6d2fe29af8c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 7458662401208121727, guid: e08735ebd6e027b43ac7f6d2fe29af8c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7458662401208121727, guid: e08735ebd6e027b43ac7f6d2fe29af8c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7458662401208121727, guid: e08735ebd6e027b43ac7f6d2fe29af8c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 7458662401208121727, guid: e08735ebd6e027b43ac7f6d2fe29af8c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7734161797629636223, guid: e08735ebd6e027b43ac7f6d2fe29af8c, type: 3}
+      propertyPath: leftIndex
+      value: 
+      objectReference: {fileID: 1769263696}
+    - target: {fileID: 7734161797629636223, guid: e08735ebd6e027b43ac7f6d2fe29af8c, type: 3}
+      propertyPath: rightIndex
+      value: 
+      objectReference: {fileID: 1769263695}
+    - target: {fileID: 7734161797629636223, guid: e08735ebd6e027b43ac7f6d2fe29af8c, type: 3}
+      propertyPath: lightDimmer
+      value: 
+      objectReference: {fileID: 675441199}
+    - target: {fileID: 7734161797629636223, guid: e08735ebd6e027b43ac7f6d2fe29af8c, type: 3}
+      propertyPath: leftControllerIndex
+      value: 
+      objectReference: {fileID: 1269256494}
+    - target: {fileID: 7734161797629636223, guid: e08735ebd6e027b43ac7f6d2fe29af8c, type: 3}
+      propertyPath: rightControllerIndex
+      value: 
+      objectReference: {fileID: 1769263698}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: e08735ebd6e027b43ac7f6d2fe29af8c, type: 3}
+--- !u!114 &343595760 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2328533003678457282, guid: e08735ebd6e027b43ac7f6d2fe29af8c, type: 3}
+  m_PrefabInstance: {fileID: 343595759}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f9060a2f6d6f4f449ec7e05ed942346, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!4 &343595761 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7458662401208121727, guid: e08735ebd6e027b43ac7f6d2fe29af8c, type: 3}
+  m_PrefabInstance: {fileID: 343595759}
+  m_PrefabAsset: {fileID: 0}
 --- !u!82 &386539057
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1802,6 +1896,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   lights:
   - {fileID: 1076998331}
+  switchVisual: {fileID: 343595760}
 --- !u!1 &705507993
 GameObject:
   m_ObjectHideFlags: 0
@@ -3051,6 +3146,11 @@ MonoBehaviour:
   _ghostProvider: {fileID: 0}
   _handGhostProvider: {fileID: 11400000, guid: 9b9df4f150839de48af887d742aabf53, type: 2}
   _ovrOffsetMode: 0
+--- !u!1 &1269256494 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6372489112678003194, guid: 506dba8fef804e44c98d8443c6b5b03f, type: 3}
+  m_PrefabInstance: {fileID: 1769263692}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1316954433
 GameObject:
   m_ObjectHideFlags: 0
@@ -3411,7 +3511,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!65 &1420513212
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -4280,6 +4380,7 @@ Transform:
   - {fileID: 1619254555}
   - {fileID: 1420513215}
   - {fileID: 61566942}
+  - {fileID: 343595761}
   - {fileID: 675441198}
   - {fileID: 1076998334}
   - {fileID: 705507995}
@@ -4479,7 +4580,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1619254551
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4496,8 +4597,13 @@ MonoBehaviour:
   rightIndex: {fileID: 1769263695}
   leftControllerIndex: {fileID: 1769263698}
   rightControllerIndex: {fileID: 1769263698}
-  selectDistance: 0.1
   lightDimmer: {fileID: 675441199}
+  frontLocal: {x: 1, y: 0, z: 0}
+  pressDepth: 0.008
+  maxPenetration: 0.04
+  lateralPadding: 0.008
+  releaseDistance: 0.025
+  cooldown: 0.25
 --- !u!65 &1619254552
 BoxCollider:
   m_ObjectHideFlags: 0
